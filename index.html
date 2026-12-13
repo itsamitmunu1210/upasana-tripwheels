@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UPASANA TripWheels | Car Booking West Bengal</title>
+<meta name="description" content="Book local rides, outstation cars and round trips across West Bengal with UPASANA TripWheels.">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f7f9fc;color:#172b29}
+header{background:#fff;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px #0001;position:sticky;top:0;z-index:10}
+.logo{font-size:24px;font-weight:800;color:#104c40}
+.logo span{color:#e9a33b}
+nav{display:flex;gap:25px;align-items:center}
+nav a{text-decoration:none;color:#263a36;font-size:14px}
+.owner-btn{background:#104c40;color:#fff;padding:12px 18px;border-radius:7px}
+.hero{background:linear-gradient(120deg,#103c34,#176c58);color:#fff;padding:75px 7% 120px}
+.hero h1{font-size:clamp(36px,5vw,58px);line-height:1.15;max-width:700px}
+.hero h1 span{color:#f4bd61}
+.hero p{margin-top:18px;line-height:1.7;color:#e0eee8;font-size:17px;max-width:650px}
+.booking{max-width:1150px;background:#fff;margin:-65px auto 60px;position:relative;padding:32px;border-radius:15px;box-shadow:0 12px 35px #102f2920}
+.booking h2{font-size:25px;margin-bottom:8px}
+.booking .intro{color:#74817d;font-size:14px;margin-bottom:25px}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:9px}
+.field input,.field select{width:100%;padding:15px;border:1px solid #dce4e1;border-radius:8px;font-size:14px;background:#fff;outline:none}
+.field input:focus,.field select:focus{border-color:#16846b}
+.search-btn{width:100%;padding:16px;background:#e9a33b;color:#172b29;border:0;border-radius:8px;font-weight:bold;font-size:16px;margin-top:24px;cursor:pointer}
+.search-btn:hover{background:#f2b64e}
+.message{font-size:14px;margin-top:15px;color:#176c58;line-height:1.5}
+.section{padding:55px 7%}
+.section h2{text-align:center;font-size:30px;margin-bottom:12px}
+.sub{text-align:center;color:#74817d;margin-bottom:35px;line-height:1.6}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;border-radius:12px;padding:28px;box-shadow:0 5px 20px #0000000a}
+.emoji{font-size:35px;margin-bottom:17px}
+.card h3{margin-bottom:12px}
+.card p{color:#74817d;line-height:1.7;font-size:14px}
+.owner-section{background:#eaf3ef;text-align:center;padding:55px 7%}
+.owner-section h2{font-size:30px;margin-bottom:15px}
+.owner-section p{color:#65766f;line-height:1.7;max-width:650px;margin:0 auto 22px}
+.owner-link{display:inline-block;background:#104c40;color:white;text-decoration:none;padding:14px 25px;border-radius:7px}
+footer{background:#103c34;color:#fff;padding:45px 7%;text-align:center}
+footer p{color:#d6e5de;margin-top:12px;font-size:14px}
+@media(max-width:800px){
+header{padding:16px 5%;flex-wrap:wrap;gap:15px}
+nav{width:100%;justify-content:space-between;gap:10px}
+nav a{font-size:12px}
+.hero{padding:55px 6% 100px}
+.booking{margin:-55px 5% 35px;padding:23px}
+.fields{grid-template-columns:1fr 1fr}
+.cards{grid-template-columns:1fr}
+.section{padding:40px 5%}
+}
+@media(max-width:480px){
+.fields{grid-template-columns:1fr}
+.logo{font-size:21px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">UPASANA <span>TripWheels</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#owners">Car Owners</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>Your Journey,<br><span>Our Priority.</span></h1>
+  <p>Discover convenient car bookings for local travel, outstation journeys and round trips across West Bengal.</p>
+</section>
+
+<section class="booking">
+  <h2>Book Your Ride</h2>
+  <p class="intro">Enter your pickup and destination to start your journey.</p>
+
+  <form id="bookingForm">
+    <div class="fields">
+
+      <div class="field">
+        <label for="trip">Booking Type</label>
+        <select id="trip" required>
+          <option value="">Choose booking type</option>
+          <option>Local City Ride</option>
+          <option>Hourly Booking</option>
+          <option>Half Day Booking</option>
+          <option>Full Day Booking</option>
+          <option>One Way</option>
+          <option>Same Day Return</option>
+          <option>Round Trip</option>
+          <option>Multi-Day Return</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="pickup">Pickup Location</label>
+        <input type="text" id="pickup" list="locationSuggestions"
+        placeholder="Enter any pickup location" autocomplete="street-address" required>
+      </div>
+
+      <div class="field">
+        <label for="drop">Drop Location</label>
+        <input type="text" id="drop" list="locationSuggestions"
+        placeholder="Enter your destination" autocomplete="street-address" required>
+      </div>
+
+      <datalist id="locationSuggestions">
+        <option value="Kolkata">
+        <option value="Howrah">
+        <option value="Salt Lake">
+        <option value="New Town">
+        <option value="Kolkata Airport">
+        <option value="Digha">
+        <option value="Mandarmani">
+        <option value="Siliguri">
+        <option value="Darjeeling">
+        <option value="Kalimpong">
+        <option value="Durgapur">
+        <option value="Asansol">
+        <option value="Shantiniketan">
+        <option value="Malda">
+        <option value="Haldia">
+      </datalist>
+
+      <div class="field">
+        <label for="date">Journey Date</label>
+        <input type="date" id="date" required>
+      </div>
+
+      <div class="field">
+        <label for="returnDate">Return Date (Optional)</label>
+        <input type="date" id="returnDate">
+      </div>
+
+      <div class="field">
+        <label for="passengers">Number of Passengers</label>
+        <select id="passengers" required>
+          <option value="">Select passengers</option>
+          <option>1</option>
+          <option>2</option>
+          <option>3</option>
+          <option>4</option>
+          <option>5</option>
+          <option>6</option>
+          <option>7</option>
+          <option>8</option>
+        </select>
+      </div>
+
+    </div>
+
+    <button type="submit" class="search-btn">SEARCH CARS →</button>
+    <p class="message" id="message" aria-live="polite"></p>
+  </form>
+</section>
+
+<section class="section" id="services">
+  <h2>Our Travel Services</h2>
+  <p class="sub">Choose the right journey for your travel needs.</p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="emoji">🚕</div>
+      <h3>Local City Booking</h3>
+      <p>Book cars for local city rides, hourly journeys and full-day travel.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🛣️</div>
+      <h3>Outstation Booking</h3>
+      <p>Travel between cities and towns across West Bengal with convenient car booking options.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🔄</div>
+      <h3>Return Booking</h3>
+      <p>Choose one-way, same-day return or multi-day round-trip journeys.</p>
+    </div>
+  </div>
+</section>
+
+<section class="owner-section" id="owners">
+  <h2>Are You a Car Owner?</h2>
+  <p>Join UPASANA TripWheels and list your car to receive booking enquiries from customers in your location.</p>
+  <a href="mailto:owners@upasanatripwheels.com?subject=Car%20Owner%20Registration" class="owner-link">Register Your Car</a>
+</section>
+
+<footer id="contact">
+  <h2>UPASANA TripWheels</h2>
+  <p>Your Journey, Our Priority.</p>
+  <p>Starting Across West Bengal, India.</p>
+  <p>Customer support details coming soon.</p>
+  <p>© 2026 UPASANA TripWheels. All rights reserved.</p>
+</footer>
+
+<script>
+const journeyDate = document.getElementById("date");
+const returnDate = document.getElementById("returnDate");
+const today = new Date().toLocaleDateString("en-CA");
+
+journeyDate.min = today;
+returnDate.min = today;
+
+journeyDate.addEventListener("change", function(){
+  returnDate.min = this.value || today;
+  if(returnDate.value && returnDate.value < this.value){
+    returnDate.value = "";
+  }
+});
+
+document.getElementById("bookingForm").addEventListener("submit",function(e){
+  e.preventDefault();
+
+  const pickup = document.getElementById("pickup").value.trim();
+  const drop = document.getElementById("drop").value.trim();
+  const trip = document.getElementById("trip").value;
+  const date = journeyDate.value;
+  const passengers = document.getElementById("passengers").value;
+  const message = document.getElementById("message");
+
+  if(pickup.toLowerCase() === drop.toLowerCase()){
+    message.textContent = "Pickup and drop locations must be different.";
+    return;
+  }
+
+  if(date < today){
+    message.textContent = "Please select a valid future journey date.";
+    return;
+  }
+
+  if(returnDate.value && returnDate.value < date){
+    message.textContent = "Return date cannot be before journey date.";
+    return;
+  }
+
+  message.textContent =
+    "Your journey details have been entered successfully. Live car availability and booking confirmation will be added in the next development stage.";
+});
+</script>
+
+</body>
+</html>
